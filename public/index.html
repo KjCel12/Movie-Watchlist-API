@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Movie Watchlist</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    input, select, button {
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input, select {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    button {
+      background-color: var(--primary);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button.secondary {
+      background-color: var(--border);
+    }
+
+    button.danger {
+      background-color: var(--danger);
+      padding: 0.4rem 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    button.danger:hover {
+      background-color: var(--danger-hover);
+    }
+
+    .status-bar {
+      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+      border-radius: 0.5rem;
+      background-color: rgba(59, 130, 246, 0.15);
+      border: 1px solid var(--primary);
+      color: #bfdbfe;
+    }
+
+    .status-bar.error {
+      background-color: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    ul.movie-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .movie-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      gap: 0.75rem;
+    }
+
+    .movie-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .movie-title {
+      font-weight: 600;
+    }
+
+    .movie-title.watched {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .movie-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .movie-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background-color: var(--border);
+      margin-left: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Family Movie Watchlist</h1>
+      <div id="user-session" class="hidden">
+        <span id="user-badge"></span>
+        <button id="logout-btn" class="secondary" style="margin-left: 0.5rem;">Logout</button>
+      </div>
+    </header>
+
+    <div id="status-message" class="status-bar hidden"></div>
+
+    <!-- Login Section -->
+    <section id="login-section" class="card">
+      <h2 style="margin-bottom: 0.75rem; font-size: 1.15rem;">Login</h2>
+      <form id="login-form">
+        <input type="text" id="username" placeholder="Username (e.g. dad_miller)" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <!-- Watchlist Section -->
+    <section id="app-section" class="hidden" style="display: flex; flex-direction: column; gap: 1.25rem;">
+      <div class="card">
+        <div class="controls">
+          <label for="user-select" style="font-weight: 600;">Viewing Watchlist:</label>
+          <select id="user-select">
+            <option value="1">David Miller (ID: 1 - Parent)</option>
+            <option value="2">Sarah Miller (ID: 2 - Parent)</option>
+            <option value="3">Jake Miller (ID: 3 - Child)</option>
+            <option value="4">Sophie Miller (ID: 4 - Child)</option>
+          </select>
+        </div>
+
+        <form id="add-movie-form">
+          <input type="text" id="movie-title" placeholder="Movie title..." required />
+          <input type="text" id="movie-genre" placeholder="Genre (e.g. Sci-Fi)" required />
+          <button type="submit">Add Movie</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 0.85rem; font-size: 1.15rem;">Movies</h2>
+        <ul id="movie-list" class="movie-list"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
