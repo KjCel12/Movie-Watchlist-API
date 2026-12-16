@@ -6,6 +6,16 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 });
 
+export async function createUser({name, username, passwordHash, role}) {
+  const { rows } = await pool.query(
+    `INSERT INTO users (name, username, password_hash, role)
+     VALUES ($1, $2, $3, $4)
+     RETURNING user_id AS id, name, username, role`,
+     [name, username, passwordHash, role]
+  )
+  return rows[0] || null;
+}
+
 export async function findByUsername(username) {
   const { rows } = await pool.query(
     `SELECT user_id AS id, name, username, role, password_hash AS "passwordHash"
@@ -53,7 +63,8 @@ export async function addMovie(userId, movieData) {
      RETURNING movie_id AS id, title, genre, watched`,
     [userId, movieData.title, movieData.genre]
   );
-
+  console.log("rows:", rows);
+  console.log("rows[0]:", rows[0]);
   return rows[0];
 }
 
