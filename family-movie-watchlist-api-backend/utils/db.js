@@ -63,8 +63,7 @@ export async function addMovie(userId, movieData) {
      RETURNING movie_id AS id, title, genre, watched`,
     [userId, movieData.title, movieData.genre]
   );
-  console.log("rows:", rows);
-  console.log("rows[0]:", rows[0]);
+
   return rows[0];
 }
 
