@@ -12,7 +12,7 @@ router.post("/register", async (req, res) => {
   const cleanUsername = typeof username === "string" ? username.trim() : "";
 
   if (!cleanUsername || !username || typeof password !== "string" || password.length < 6) {
-    res.status(400).json({error: "Name, username, and a password (min 6 characters) are required."});
+    return res.status(400).json({error: "Name, username, and a password (min 6 characters) are required."});
   }
 
   const existingUser = await findByUsername(cleanUsername);
