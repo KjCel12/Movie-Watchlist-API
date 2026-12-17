@@ -4,7 +4,8 @@
   "description": "Family movie watchlist API",
   "main": "index.js",
   "scripts": {
-    "start": "node --env-file .env index.js"
+    "start": "node --env-file .env index.js",
+    "test:unit": "node --test tests/*.unit.test.js"
   },
   "keywords": [],
   "author": "",

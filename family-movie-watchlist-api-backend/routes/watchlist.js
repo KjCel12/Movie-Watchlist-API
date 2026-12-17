@@ -1,6 +1,6 @@
 import express from "express";
 import { authenticate } from "../middleware/authenticate.js";
-import { authorizeRead, authorizeModification } from "../middleware/authorize.js";
+import { authorize } from "../middleware/authorize.js";
 import {
   getWatchlist,
   addMovie,
@@ -17,7 +17,7 @@ function parsePositiveInt(value) {
   return Number.isInteger(num) && num > 0 ? num : null;
 }
 
-router.get("/:userId", authorizeRead, async (req, res, next) => {
+router.get("/:userId", authorize, async (req, res, next) => {
   try {
     const userId = parsePositiveInt(req.params.userId);
     if (!userId) {
@@ -35,7 +35,7 @@ router.get("/:userId", authorizeRead, async (req, res, next) => {
   }
 });
 
-router.post("/:userId/movies", authorizeModification, async (req, res, next) => {
+router.post("/:userId/movies", authorize, async (req, res, next) => {
   try {
     const userId = parsePositiveInt(req.params.userId);
     if (!userId) {
@@ -64,7 +64,7 @@ router.post("/:userId/movies", authorizeModification, async (req, res, next) => 
   }
 });
 
-router.put("/:userId/movies/:movieId", authorizeModification, async (req, res, next) => {
+router.put("/:userId/movies/:movieId", authorize, async (req, res, next) => {
   try {
     const userId = parsePositiveInt(req.params.userId);
     const movieId = parsePositiveInt(req.params.movieId);
@@ -101,7 +101,7 @@ router.put("/:userId/movies/:movieId", authorizeModification, async (req, res, n
   }
 });
 
-router.delete("/:userId/movies/:movieId", authorizeModification, async (req, res, next) => {
+router.delete("/:userId/movies/:movieId", authorize, async (req, res, next) => {
   try {
     const userId = parsePositiveInt(req.params.userId);
     const movieId = parsePositiveInt(req.params.movieId);

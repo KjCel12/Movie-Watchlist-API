@@ -8,13 +8,14 @@ const PORT = process.env.PORT || 3000;
 const app = express();
 
 app.use(helmet());
+
 app.use(
   cors({
     origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
   })
 );
-app.use(express.json());
 
+app.use(express.json());
 
 app.use("/api/auth", authRouter);
 app.use("/api/watchlist", watchlistRouter);
