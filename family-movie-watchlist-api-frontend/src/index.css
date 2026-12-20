@@ -62,18 +62,31 @@ h2 {
 
 .mode-switch {
   display: flex;
-  gap: 0.5rem;
-  margin: 1rem 0;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.mode-switch button {
+.mode-switch a {
   flex: 1;
+  padding: 10px;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  background: #f1f5f9;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
 }
 
-.mode-switch button.active {
-  background: #111827;
-  color: #ffffff;
-  border-color: #111827;
+.mode-switch a:hover {
+  background: #e2e8f0;
+}
+
+.mode-switch a.active {
+  color: white;
+  background: #2563eb;
+  border-color: #2563eb;
 }
 
 .form-stack {
