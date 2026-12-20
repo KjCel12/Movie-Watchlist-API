@@ -5,7 +5,6 @@ INSERT INTO users (user_id, name, username, role, password_hash) VALUES
   (4, 'Sophie Miller', 'sophie_miller', 'child', '$2a$10$hqW9lPmajKUKJwBJ2ByMEeB4QewQ4VPYnxMPtwXZ2FFCZUdmaShOq')
 ON CONFLICT (user_id) DO NOTHING;
 
--- Sync the serial sequence after explicit ID inserts
 SELECT setval(pg_get_serial_sequence('users', 'user_id'), COALESCE((SELECT MAX(user_id) FROM users), 1));
 
 INSERT INTO movies (user_id, title, genre, watched) VALUES
