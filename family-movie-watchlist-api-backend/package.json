@@ -4,7 +4,7 @@
   "description": "Family movie watchlist API",
   "main": "index.js",
   "scripts": {
-    "start": "node --env-file .env index.js",
+    "start": "node --env-file-if-exists=.env index.js",
     "test": "node --env-file .env.test ./node_modules/vitest/vitest.mjs run",
     "test:watch": "node --env-file .env.test ./node_modules/vitest/vitest.mjs"
   },
