@@ -115,3 +115,8 @@ export async function deleteMovie(userId, movieId) {
 
   return rowCount > 0;
 }
+
+
+export async function closeDatabase() {
+  await pool.end();
+}

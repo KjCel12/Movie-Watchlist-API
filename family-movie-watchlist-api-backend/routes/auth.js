@@ -11,7 +11,7 @@ router.post("/register", async (req, res) => {
   const cleanName = typeof name === "string" ? name.trim() : "";
   const cleanUsername = typeof username === "string" ? username.trim() : "";
 
-  if (!cleanUsername || !username || typeof password !== "string" || password.length < 6) {
+  if (!cleanName || !cleanUsername || typeof password !== "string" || password.length < 6) {
     return res.status(400).json({error: "Name, username, and a password (min 6 characters) are required."});
   }
 

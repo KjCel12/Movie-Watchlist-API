@@ -106,7 +106,7 @@ router.delete("/:userId/movies/:movieId", authorize, async (req, res, next) => {
     const userId = parsePositiveInt(req.params.userId);
     const movieId = parsePositiveInt(req.params.movieId);
 
-    if (!userId) {
+    if (!userId || !movieId) {
       return res.status(400).json({ error: "Invalid user ID." });
     }
     if (!movieId) {
