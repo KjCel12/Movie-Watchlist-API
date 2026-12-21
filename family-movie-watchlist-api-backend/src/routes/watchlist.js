@@ -6,7 +6,8 @@ import {
   addMovie,
   updateMovie,
   deleteMovie,
-} from "../utils/db.js";
+} from "../config/db.js";
+import { cleanNonEmptyString, parsePositiveInt } from "../utils/params.js";
 
 const router = express.Router();
 
@@ -23,7 +24,7 @@ router.get("/:userId", authorize, async (req, res, next) => {
     if (!userId) {
       return res.status(400).json({ error: "Invalid user ID." });
     }
-    
+
     const watchlist = await getWatchlist(userId);
     if (!watchlist) {
       return res.status(404).json({ error: "User watchlist not found." });
@@ -42,18 +43,15 @@ router.post("/:userId/movies", authorize, async (req, res, next) => {
       return res.status(400).json({ error: "Invalid user ID." });
     }
 
-    const { title, genre } = req.body || {};
-    const cleanTitle = typeof title === "string" ? title.trim() : "";
-    const cleanGenre = typeof genre === "string" ? genre.trim() : "";
+    const { title, genre } = req.body ?? {};
+    const cleanTitle = cleanNonEmptyString(title);
+    const cleanGenre = cleanNonEmptyString(genre);
 
     if (!cleanTitle || !cleanGenre) {
       return res.status(400).json({ error: "Title and genre are required non-empty strings." });
     }
 
-    const movie = await addMovie(userId, {
-      title: cleanTitle,
-      genre: cleanGenre,
-    });
+    const movie = await addMovie(userId, { title: cleanTitle, genre: cleanGenre });
     if (!movie) {
       return res.status(404).json({ error: "User not found." });
     }
@@ -76,10 +74,9 @@ router.put("/:userId/movies/:movieId", authorize, async (req, res, next) => {
       return res.status(400).json({ error: "Invalid movie ID." });
     }
 
-    const { title, genre, watched } = req.body || {};
-
-    const cleanTitle = typeof title === "string" ? title.trim() : "";
-    const cleanGenre = typeof genre === "string" ? genre.trim() : "";
+    const { title, genre, watched } = req.body ?? {};
+    const cleanTitle = cleanNonEmptyString(title);
+    const cleanGenre = cleanNonEmptyString(genre);
 
     if (!cleanTitle || !cleanGenre || typeof watched !== "boolean") {
       return res.status(400).json({ error: "Title and genre are required non-empty strings, and watched must be a boolean.", });
@@ -88,7 +85,7 @@ router.put("/:userId/movies/:movieId", authorize, async (req, res, next) => {
     const updated = await updateMovie(userId, movieId, {
       title: cleanTitle,
       genre: cleanGenre,
-      watched
+      watched,
     });
 
     if (!updated) {
@@ -106,7 +103,7 @@ router.delete("/:userId/movies/:movieId", authorize, async (req, res, next) => {
     const userId = parsePositiveInt(req.params.userId);
     const movieId = parsePositiveInt(req.params.movieId);
 
-    if (!userId || !movieId) {
+    if (!userId) {
       return res.status(400).json({ error: "Invalid user ID." });
     }
     if (!movieId) {

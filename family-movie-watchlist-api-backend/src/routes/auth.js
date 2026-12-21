@@ -1,15 +1,16 @@
 import express from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import { createUser, findByUsername } from "../utils/db.js";
+import { env } from "../config/env.js";
+import { createUser, findByUsername } from "../config/db.js";
+import { cleanNonEmptyString } from "../utils/params.js";
 
 const router = express.Router();
 
 router.post("/register", async (req, res) => {
-  const { name, username, password, role } = req.body || {};
-
-  const cleanName = typeof name === "string" ? name.trim() : "";
-  const cleanUsername = typeof username === "string" ? username.trim() : "";
+  const { name, username, password, role } = req.body ?? {};
+  const cleanName = cleanNonEmptyString(name);
+  const cleanUsername = cleanNonEmptyString(username);
 
   if (!cleanName || !cleanUsername || typeof password !== "string" || password.length < 6) {
     return res.status(400).json({error: "Name, username, and a password (min 6 characters) are required."});
@@ -37,14 +38,14 @@ router.post("/register", async (req, res) => {
 })
 
 router.post("/login", async (req, res) => {
-  const { username, password } = req.body || {};
+  const { username, password } = req.body ?? {};
+  const cleanUsername = cleanNonEmptyString(username);
 
-  if (!username || !password) {
+  if (!cleanUsername || typeof password !== "string" || !password) {
     return res.status(400).json({ error: "Username and password are required." });
   }
 
-  const user = await findByUsername(username);
-  console.log("Found user:", user);
+  const user = await findByUsername(cleanUsername);
   if (!user) {
     return res.status(401).json({ error: "Invalid credentials." });
   }
@@ -54,14 +55,13 @@ router.post("/login", async (req, res) => {
     return res.status(401).json({ error: "Invalid credentials." });
   }
 
-  const secret = process.env.JWT_SECRET || "fallback-secret-key";
   const payload = {
     id: user.id,
     username: user.username,
     role: user.role,
   };
 
-  const token = jwt.sign(payload, secret, { expiresIn: "1h" });
+  const token = jwt.sign(payload, env.jwtSecret, { expiresIn: "1h" });
 
   return res.status(200).json({
     message: "Login successful",
