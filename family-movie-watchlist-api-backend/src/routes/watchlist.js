@@ -13,11 +13,6 @@ const router = express.Router();
 
 router.use(authenticate);
 
-function parsePositiveInt(value) {
-  const num = Number(value);
-  return Number.isInteger(num) && num > 0 ? num : null;
-}
-
 router.get("/:userId", authorize, async (req, res, next) => {
   try {
     const userId = parsePositiveInt(req.params.userId);
