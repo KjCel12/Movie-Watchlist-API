@@ -58,9 +58,9 @@ jobs:
 
       - name: Apply schema and verify idempotent seed
         run: |
-          psql "$DATABASE_URL" -f db/schema.sql
-          psql "$DATABASE_URL" -f db/seed.sql
-          psql "$DATABASE_URL" -f db/seed.sql
+          psql "$DATABASE_URL" -f sql/db/schema.sql
+          psql "$DATABASE_URL" -f sql/db/seed.sql
+          psql "$DATABASE_URL" -f sql/db/seed.sql
 
       - name: Run Vitest tests
         run: npm test
